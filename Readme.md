@@ -1,58 +1,201 @@
-# How to use this RAG AI Teaching assistant on your own data
+# RAG-Based AI Teaching Assistant
 
-## Step 1 - Collect your videos
-Move all your video files to the videos folder
+An AI-powered Retrieval-Augmented Generation (RAG) system that allows users to ask questions about educational video content and receive context-aware answers using locally hosted Large Language Models (LLMs).
 
-## Step 2 - Convert to mp3
-Convert all the video files to mp3 by ruunning process_video
-
-## Step 3 - Convert mp3 to json 
-Convert all the mp3 files to json by ruunning create_chunks
-
-## Step 4 - Convert the json files to Vectors
-Use the file read_chunks to convert the json files to a dataframe with Embeddings and save it as a joblib pickle
-
-## Step 5 - Prompt generation and feeding to LLM
-
-Read the joblib file and load it into the memory. Then create a relevant prompt as per the user query and feed it to the LLM
-
-
-
+The system converts educational videos into structured text, generates embeddings, retrieves relevant information, and uses an LLM to generate answers based on the available course content.
 
 ## Features
-- Video-to-text processing
-- Text chunking
-- Embedding generation
-- Semantic retrieval
-- LLM-based response generation
 
-  
+- Video-to-audio conversion
+- Audio-to-text transcription
+- JSON-based transcript processing
+- Text preprocessing and chunk preparation
+- Embedding generation using BGE-M3
+- Semantic similarity-based retrieval
+- Context-aware answer generation using Ollama
+- Local LLM inference
 
-## Architecture
-Video
- ↓
-Audio Extraction
- ↓
-Speech-to-Text
- ↓
-Chunking
- ↓
-Embeddings
- ↓
-Vector Retrieval
- ↓
+## Project Architecture
+
+```text
+Educational Videos
+       |
+       v
+Video to Audio
+(video_to_mp3.py)
+       |
+       v
+Audio to JSON
+(mp3_to_json.py)
+       |
+       v
+JSON Preprocessing
+(preprocess_json.py)
+       |
+       v
+Text Processing & Retrieval
+(process_incoming.py)
+       |
+       v
+Embedding Generation
+(BGE-M3)
+       |
+       v
+Semantic Retrieval
+       |
+       v
 Relevant Context
- ↓
-LLM
- ↓
-Answer
+       |
+       v
+Ollama LLM
+       |
+       v
+AI-Generated Answer
+```
 
+## Project Structure
 
-## Tech Stack
-Python |
-RAG |
-NLP |
-Embeddings |
-LLM |
-Git/GitHub 
+```text
+RAG-BASED-AI/
+│
+├── videos/
+│
+├── audios/
+│
+├── jsons/
+│
+├── video_to_mp3.py
+├── mp3_to_json.py
+├── preprocess_json.py
+├── process_incoming.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
+Generated audio, JSON, and embedding files are excluded from GitHub where appropriate.
+
+## Technologies Used
+
+- Python
+- Ollama
+- BGE-M3 Embedding Model
+- Large Language Models (LLMs)
+- NumPy
+- Pandas
+- Scikit-learn
+- Joblib
+- Requests
+- FFmpeg
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/CHINMAY-7K/RAG-BASED-AI.git
+cd RAG-BASED-AI
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Install and Configure Ollama
+
+Install Ollama and download the required embedding model:
+
+```bash
+ollama pull bge-m3
+```
+
+Make sure the Ollama service is running locally.
+
+## Execution Workflow
+
+Run the Python scripts in the following order:
+
+**Step 1: Video to Audio Conversion**
+
+```bash
+python video_to_mp3.py
+```
+
+Converts educational video files into MP3 audio files.
+
+**Step 2: Audio to JSON Conversion**
+
+```bash
+python mp3_to_json.py
+```
+
+Processes audio files and generates structured JSON transcripts.
+
+**Step 3: JSON Preprocessing**
+
+```bash
+python preprocess_json.py
+```
+
+Prepares the generated JSON transcript data for subsequent retrieval processing.
+
+**Step 4: Question Answering and Retrieval**
+
+```bash
+python process_incoming.py
+```
+
+Accepts user questions, retrieves relevant information from the processed course content, and generates answers using the configured LLM.
+
+## How It Works
+
+1. Educational videos are converted into audio.
+2. Audio content is transcribed into structured JSON.
+3. Transcript data is preprocessed.
+4. Text is converted into vector embeddings.
+5. User questions are compared with stored content using semantic similarity.
+6. Relevant context is retrieved.
+7. The retrieved context is supplied to the LLM.
+8. The model generates an answer based on the retrieved educational content.
+
+## Applications
+
+- AI-powered educational assistants
+- Course-video question answering
+- Online learning support
+- Educational content retrieval
+- Video-based knowledge assistants
+
+## Future Improvements
+
+- Timestamp-based answer retrieval
+- Improved semantic search
+- Multiple course support
+- Web-based user interface
+- Conversation history
+- Better response accuracy and evaluation
+
+**Chinmay Deepak Kelkar**
+
+B.Tech – Artificial Intelligence and Data Science
+
+GitHub: [CHINMAY-7K](https://github.com/CHINMAY-7K)
+
+---
+
+*This project demonstrates the practical implementation of Retrieval-Augmented Generation using educational video content, embedding models, semantic retrieval, and locally hosted LLMs.*
